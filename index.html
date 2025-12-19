@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+
+  <meta charset="UTF-8">
+  <title>Веб-квест «Путь к звёздам» | Астрономия 11 класс</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+
+.hero {
+  animation: fadeDown 1.2s ease-out;
+}
+
+@keyframes fadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.hero {
+  text-align: center;
+  padding: 80px 20px 70px;
+  background:
+    radial-gradient(circle at top, rgba(255,255,255,0.15), transparent 60%),
+    linear-gradient(135deg, #1c2541, #0b132b);
+  border-bottom-left-radius: 40px;
+  border-bottom-right-radius: 40px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+}
+
+.title {
+  font-size: 48px;
+  margin: 0;
+  font-weight: 800;
+  letter-spacing: 1px;
+
+  background: linear-gradient(
+    90deg,
+    #ffd166,
+    #ff8c42,
+    #3a86ff
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+  margin-top: 15px;
+  font-size: 18px;
+  color: #d0d6f9;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+button {
+  background: linear-gradient(135deg, #ffd166, #ff8c42);
+  color: #0b132b;
+  border: none;
+  border-radius: 30px;
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(255, 209, 102, 0.4);
+}
+
+button:active {
+  transform: scale(0.96);
+}
+section {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(6px);
+  border-radius: 16px;
+  padding: 25px 30px;
+  margin-bottom: 35px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+section:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+#progress-container {
+  width: 100%;
+  background: #1c2541;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 15px 0;
+}
+
+#progress-bar {
+  width: 0%;
+  height: 20px;
+  background: linear-gradient(90deg, #ffd166, #3a86ff);
+  transition: width 0.3s ease;
+}
+    body {
+  margin: 0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: radial-gradient(circle at top, #1b2a4e, #0b132b);
+  color: #eaeaea;
+  line-height: 1.7;
+}
+    }
+
+    header {
+      background: linear-gradient(90deg, #1c2541, #3a86ff);
+      padding: 30px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 36px;
+    }
+nav {
+  position: sticky;
+  top: 15px;
+  margin: 15px auto 30px;
+  max-width: 1000px;
+  background: rgba(28, 37, 65, 0.9);
+  backdrop-filter: blur(10px);
+  border-radius: 40px;
+  padding: 12px 25px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+  text-align: center;
+}
+
+    nav {
+      background: #1c2541;
+      padding: 15px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+    }
+
+    nav a {
+      color: #fff;
+      margin: 0 12px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      color: #ffd166;
+    }
+
+    main {
+      max-width: 1000px;
+      margin: auto;
+      padding: 30px;
+      background: #111827;
+    }
+
+    section {
+      margin-bottom: 50px;
+    }
+h2 {
+  position: relative;
+}
+
+h2::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, #ffd166, #3a86ff);
+  border-radius: 3px;
+}
+
+    h2 {
+      color: #ffd166;
+      border-bottom: 2px solid #ffd166;
+      padding-bottom: 5px;
+    }
+
+    ul, ol {
+      margin-left: 20px;
+    }
+
+    .formula {
+      background: #1c2541;
+      padding: 10px;
+      margin: 10px 0;
+      font-family: monospace;
+      border-left: 5px solid #ffd166;
+    }
+
+    footer {
+      background: #1c2541;
+      text-align: center;
+      padding: 15px;
+      font-size: 14px;
+    }
+#finish-animation {
+  display: none;
+  text-align: center;
+  font-size: 22px;
+  margin-top: 20px;
+  padding: 15px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #ffd166, #3a86ff);
+  color: #0b132b;
+  font-weight: bold;
+  animation: pop 0.8s ease forwards;
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* ===== ИНТЕНСИВНЫЙ ЗВЁЗДНЫЙ ФОН ===== */
+
+.stars, .stars2, .stars3 {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 300%;
+  height: 300%;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* МЕЛКИЕ ЧАСТЫЕ ЗВЁЗДЫ */
+.stars {
+  background-image:
+    radial-gradient(1px 1px at 10px 20px, white, transparent),
+    radial-gradient(1px 1px at 40px 60px, white, transparent),
+    radial-gradient(1px 1px at 80px 120px, white, transparent),
+    radial-gradient(1px 1px at 130px 200px, white, transparent),
+    radial-gradient(1px 1px at 200px 50px, white, transparent),
+    radial-gradient(1px 1px at 260px 180px, white, transparent),
+    radial-gradient(1px 1px at 320px 100px, white, transparent),
+    radial-gradient(1px 1px at 400px 250px, white, transparent);
+  animation: moveStarsFast 90s linear infinite;
+  opacity: 0.7;
+}
+
+/* СРЕДНИЕ ЗВЁЗДЫ */
+.stars2 {
+  background-image:
+    radial-gradient(2px 2px at 60px 100px, #ffd166, transparent),
+    radial-gradient(2px 2px at 140px 40px, #ffffff, transparent),
+    radial-gradient(2px 2px at 220px 180px, #3a86ff, transparent),
+    radial-gradient(2px 2px at 300px 60px, #ffffff, transparent);
+  animation: moveStarsFast 140s linear infinite;
+  opacity: 0.6;
+}
+
+/* КРУПНЫЕ РЕДКИЕ ЗВЁЗДЫ */
+.stars3 {
+  background-image:
+    radial-gradient(3px 3px at 100px 200px, #ffd166, transparent),
+    radial-gradient(3px 3px at 250px 80px, #ffffff, transparent);
+  animation: moveStarsFast 220s linear infinite;
+  opacity: 0.5;
+}
+
+/* ДВИЖЕНИЕ */
+@keyframes moveStarsFast {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(-800px, -800px);
+  }
+}
+  </style>
+</head>
+
+<body>
+<div class="stars"></div>
+<div class="stars2"></div>
+<div class="stars3"></div>
+
+<header class="hero">
+  <h1 class="title">
+    Веб-квест «Путь к звёздам»
+  </h1>
+  <p class="subtitle">
+    Астрономия • 11 класс • Теория и практика
+  </p>
+</header>
+
+<nav>
+  <a href="#intro">Введение</a>
+  <a href="#solar">Солнечная система</a>
+  <a href="#kepler">Законы Кеплера</a>
+  <a href="#stars">Звёзды</a>
+  <a href="#galaxies">Галактики</a>
+  <a href="#tasks">Задания</a>
+  <a href="#quiz">Квест</a>
+</nav>
+
+<main>
+<section id="user">
+  <h2>Добро пожаловать!</h2>
+  <p>Введите ваше имя:</p>
+
+  <input type="text" id="username" placeholder="Ваше имя">
+  <button onclick="saveName()">Начать квест</button>
+
+  <p id="welcome" style="margin-top:15px; font-weight:bold;"></p>
+</section>
+<section id="intro">
+  <h2>Введение</h2>
+  <p>
+    Астрономия — наука о небесных телах, их движении, строении, происхождении и эволюции.
+    Современная астрономия тесно связана с физикой, математикой и космологией.
+  </p>
+  <p>
+    Вселенная включает миллиарды галактик, каждая из которых содержит миллиарды звёзд.
+    Изучение Вселенной помогает понять фундаментальные законы природы.
+  </p>
+</section>
+
+<section id="solar">
+  <h2>Солнечная система</h2>
+  <p>
+    Солнечная система состоит из Солнца и тел, обращающихся вокруг него под действием гравитации.
+  </p>
+
+  <ul>
+    <li>8 планет</li>
+    <li>карликовые планеты (Плутон, Эрида)</li>
+    <li>астероиды</li>
+    <li>кометы</li>
+    <li>метеорные тела</li>
+  </ul>
+
+  <p><strong>Планеты земной группы:</strong> Меркурий, Венера, Земля, Марс</p>
+  <p><strong>Планеты-гиганты:</strong> Юпитер, Сатурн, Уран, Нептун</p>
+</section>
+
+<section id="kepler">
+  <h2>Законы Кеплера</h2>
+
+  <p><strong>1 закон:</strong> Планеты движутся по эллипсам, в одном из фокусов которых находится Солнце.</p>
+
+  <p><strong>2 закон:</strong> Радиус-вектор планеты за равные промежутки времени описывает равные площади.</p>
+
+  <p><strong>3 закон:</strong> Квадраты периодов обращения планет относятся как кубы больших полуосей орбит.</p>
+
+  <div class="formula">
+    T² ∝ a³
+  </div>
+
+  <p>
+    Эти законы позволяют рассчитывать движение планет и используются в небесной механике.
+  </p>
+</section>
+
+<section id="stars">
+  <h2>Звёзды и их эволюция</h2>
+
+  <p>
+    Звезда — это массивное небесное тело, в недрах которого идут термоядерные реакции.
+  </p>
+
+  <p><strong>Основные стадии жизни звезды:</strong></p>
+  <ol>
+    <li>Газопылевая туманность</li>
+    <li>Протозвезда</li>
+    <li>Главная последовательность</li>
+    <li>Красный гигант</li>
+    <li>Белый карлик / Нейтронная звезда / Чёрная дыра</li>
+  </ol>
+
+  <p>
+    Судьба звезды зависит от её массы.
+  </p>
+</section>
+
+<section id="galaxies">
+  <h2>Галактики и Вселенная</h2>
+
+  <p>
+    Галактика — гравитационно связанная система из звёзд, газа и пыли.
+  </p>
+
+  <ul>
+    <li>Спиральные</li>
+    <li>Эллиптические</li>
+    <li>Неправильные</li>
+  </ul>
+
+  <p>
+    Наша галактика — <strong>Млечный Путь</strong>.
+  </p>
+
+  <p>
+    Современная космология опирается на теорию Большого взрыва.
+  </p>
+</section>
+
+<section id="tasks">
+  <h2>Практические задания (11 класс)</h2>
+
+  <ol>
+    <li>Почему Венера горячее Меркурия, хотя находится дальше от Солнца?</li>
+    <li>Объясните физический смысл второго закона Кеплера.</li>
+    <li>Чем отличается белый карлик от нейтронной звезды?</li>
+    <li>Почему галактики удаляются друг от друга?</li>
+  </ol>
+
+</section>
+<section id="quiz">
+
+
+  <h2>Квест: Проверь свои знания</h2>
+<div id="finish-animation">
+  🚀 Квест завершён! Можно проверять результат
+</div>
+<div id="progress-container">
+  <div id="progress-bar"></div>
+</div>
+<p id="progress-text">Прогресс: 0 / 10</p>
+
+  <p>Ответь на 10 вопросов по астрономии (11 класс)</p>
+<p><strong>Время на выполнение:</strong> <span id="timer">10:00</span></p>
+<script>
+let time = 600; // 10 минут в секундах
+let timerInterval = setInterval(updateTimer, 1000);
+
+function updateTimer() {
+  let minutes = Math.floor(time / 60);
+  let seconds = time % 60;
+
+  document.getElementById("timer").textContent =
+    minutes + ":" + (seconds < 10 ? "0" : "") + seconds;
+
+  if (time <= 0) {
+    clearInterval(timerInterval);
+    checkQuiz();
+    alert("Время вышло! Результат зафиксирован.");
+  }
+  time--;
+}
+
+function checkQuiz() {
+  clearInterval(timerInterval);
+  let score = 0;
+  const total = 10;
+
+  for (let i = 1; i <= total; i++) {
+    const q = document.querySelector('input[name="q' + i + '"]:checked');
+    if (q && q.value === "1") score++;
+  }
+
+  let level = "";
+  if (score <= 3) level = "🌑 Новичок";
+  else if (score <= 6) level = "🌓 Исследователь";
+  else if (score <= 8) level = "🌕 Астроном";
+  else level = "🚀 Мастер Вселенной";
+
+  document.getElementById("result").innerHTML =
+  `${userName ? userName + ", " : ""}ваш результат: 
+   <strong>${score} / ${total}</strong><br>
+   Ваш уровень: <strong>${level}</strong>`;
+}
+</script>
+
+  <form id="quizForm">
+
+    <p><strong>1. Сколько планет в Солнечной системе?</strong></p>
+    <input type="radio" name="q1" value="0"> 9<br>
+    <input type="radio" name="q1" value="1"> 8<br>
+    <input type="radio" name="q1" value="0"> 7<br>
+
+    <p><strong>2. Какая планета самая горячая?</strong></p>
+    <input type="radio" name="q2" value="1"> Венера<br>
+    <input type="radio" name="q2" value="0"> Меркурий<br>
+    <input type="radio" name="q2" value="0"> Марс<br>
+
+    <p><strong>3. Что является источником энергии звёзд?</strong></p>
+    <input type="radio" name="q3" value="0"> Горение<br>
+    <input type="radio" name="q3" value="1"> Термоядерные реакции<br>
+    <input type="radio" name="q3" value="0"> Электричество<br>
+
+    <p><strong>4. Какая форма орбит планет?</strong></p>
+    <input type="radio" name="q4" value="1"> Эллипс<br>
+    <input type="radio" name="q4" value="0"> Круг<br>
+    <input type="radio" name="q4" value="0"> Парабола<br>
+
+    <p><strong>5. Третий закон Кеплера выражается формулой:</strong></p>
+    <input type="radio" name="q5" value="1"> T² ∝ a³<br>
+    <input type="radio" name="q5" value="0"> T ∝ a²<br>
+    <input type="radio" name="q5" value="0"> a ∝ T³<br>
+
+    <p><strong>6. Наша галактика называется:</strong></p>
+    <input type="radio" name="q6" value="1"> Млечный Путь<br>
+    <input type="radio" name="q6" value="0"> Андромеда<br>
+    <input type="radio" name="q6" value="0"> Туманность Ориона<br>
+
+    <p><strong>7. Конечная стадия массивной звезды:</strong></p>
+    <input type="radio" name="q7" value="1"> Чёрная дыра<br>
+    <input type="radio" name="q7" value="0"> Белый карлик<br>
+    <input type="radio" name="q7" value="0"> Планета<br>
+
+    <p><strong>8. Что такое световой год?</strong></p>
+    <input type="radio" name="q8" value="1"> Расстояние<br>
+    <input type="radio" name="q8" value="0"> Время<br>
+    <input type="radio" name="q8" value="0"> Масса<br>
+
+    <p><strong>9. Основная теория происхождения Вселенной:</strong></p>
+    <input type="radio" name="q9" value="1"> Теория Большого взрыва<br>
+    <input type="radio" name="q9" value="0"> Теория эфира<br>
+    <input type="radio" name="q9" value="0"> Геоцентрическая теория<br>
+
+    <p><strong>10. Почему галактики удаляются друг от друга?</strong></p>
+    <input type="radio" name="q10" value="1"> Расширение Вселенной<br>
+    <input type="radio" name="q10" value="0"> Вращение Земли<br>
+    <input type="radio" name="q10" value="0"> Действие магнитных полей<br>
+
+    <br><br>
+    <button type="button" onclick="checkQuiz()">Проверить результат</button>
+  </form>
+
+  <h3 id="result"></h3>
+</section>
+<section id="achievements">
+  <h2>Достижения участника</h2>
+  <ul>
+    <li>🌟 Пройден теоретический курс</li>
+    <li>🪐 Изучены законы Кеплера</li>
+    <li>☄ Выполнен астрономический квест</li>
+    <li>🚀 Получен уровень исследователя Вселенной</li>
+  </ul>
+</section>
+<section id="teacher">
+  <h2>Служебный раздел</h2>
+  <button onclick="openTeacher()">Режим учителя</button>
+
+  <div id="teacherPanel" style="display:none; margin-top:20px;">
+    <h3>Ответы и критерии</h3>
+
+    <p><strong>Правильные ответы:</strong></p>
+    <ol>
+      <li>8 планет</li>
+      <li>Венера</li>
+      <li>Термоядерные реакции</li>
+      <li>Эллипс</li>
+      <li>T² ∝ a³</li>
+      <li>Млечный Путь</li>
+      <li>Чёрная дыра</li>
+      <li>Расстояние</li>
+      <li>Большой взрыв</li>
+      <li>Расширение Вселенной</li>
+    </ol>
+
+    <p><strong>Критерии оценки:</strong></p>
+    <ul>
+      <li>0–3 — «2» (неудовлетворительно)</li>
+      <li>4–6 — «3»</li>
+      <li>7–8 — «4»</li>
+      <li>9–10 — «5»</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer>
+  © 2025 | Учебный веб-квест по астрономии | 11 класс
+</footer>
+<script>
+
+let userName = "";
+
+function saveName() {
+  const input = document.getElementById("username");
+  userName = input.value.trim();
+
+  if (userName === "") {
+    alert("Пожалуйста, введите имя");
+    return;
+  }
+
+  document.getElementById("welcome").innerHTML =
+    `Привет, <strong>${userName}</strong>! Удачи в изучении астрономии 🚀`;
+
+  input.disabled = true;
+}
+
+
+function checkQuiz() {
+  let score = 0;
+  const total = 10;
+
+  for (let i = 1; i <= total; i++) {
+    const q = document.querySelector('input[name="q' + i + '"]:checked');
+    if (q && q.value === "1") {
+      score++;
+    }
+  }
+
+  let grade = "";
+  if (score <= 3) grade = "Нужно повторить материал 😕";
+  else if (score <= 6) grade = "Хороший результат 👍";
+  else if (score <= 8) grade = "Отлично! 🌟";
+  else grade = "Превосходно! Ты готов к экзамену 🚀";
+
+  document.getElementById("result").innerHTML =
+    `Ваш результат: <strong>${score} / ${total}</strong><br>${grade}`;
+}
+</script>
+<script>
+function openTeacher() {
+  const code = prompt("Введите код учителя:");
+
+  if (code === "astro11") {
+    document.getElementById("teacherPanel").style.display = "block";
+    alert("Режим учителя активирован");
+  } else {
+    alert("Неверный код");
+  }
+}
+</script>
+
+<script>
+function updateProgress() {
+  let answered = 0;
+
+  for (let i = 1; i <= totalQuestions; i++) {
+    if (
+      document.querySelector(
+        'input[name="q' + i + '"]:checked'
+      )
+    ) {
+      answered++;
+    }
+  }
+
+  const percent = (answered / totalQuestions) * 100;
+
+  document.getElementById("progress-bar").style.width =
+    percent + "%";
+
+  document.getElementById("progress-text").textContent =
+    `Прогресс: ${answered} / ${totalQuestions}`;
+
+  if (answered === totalQuestions) {
+    document.getElementById("finish-animation").style.display = "block";
+  }
+}
+</script>
+<script>
+const totalQuestions = 10;
+
+document
+  .querySelectorAll('#quiz input[type="radio"]')
+  .forEach(input => {
+    input.addEventListener('change', updateProgress);
+  });
+
+function updateProgress() {
+  let answered = 0;
+
+  for (let i = 1; i <= totalQuestions; i++) {
+    if (
+      document.querySelector(
+        'input[name="q' + i + '"]:checked'
+      )
+    ) {
+      answered++;
+    }
+  }
+
+  const percent = (answered / totalQuestions) * 100;
+
+  document.getElementById("progress-bar").style.width =
+    percent + "%";
+
+  document.getElementById("progress-text").textContent =
+    `Прогресс: ${answered} / ${totalQuestions}`;
+}
+</script>
+<script>
+function updateProgress() {
+  let answered = 0;
+
+  for (let i = 1; i <= totalQuestions; i++) {
+    if (
+      document.querySelector(
+        'input[name="q' + i + '"]:checked'
+      )
+    ) {
+      answered++;
+    }
+  }
+
+  const percent = (answered / totalQuestions) * 100;
+
+  document.getElementById("progress-bar").style.width =
+    percent + "%";
+
+  document.getElementById("progress-text").textContent =
+    `Прогресс: ${answered} / ${totalQuestions}`;
+
+  if (answered === totalQuestions) {
+    document.getElementById("finish-animation").style.display = "block";
+  }
+}
+</script>
+</body>
+</html>
